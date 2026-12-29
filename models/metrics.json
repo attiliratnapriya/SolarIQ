@@ -1,0 +1,134 @@
+{
+  "target": "AC_POWER",
+  "features": [
+    "IRRADIATION",
+    "AMBIENT_TEMPERATURE",
+    "MODULE_TEMPERATURE",
+    "temp_diff",
+    "hour_sin",
+    "hour_cos",
+    "irrad_x_temp"
+  ],
+  "excluded_leakage_columns": [
+    "DAILY_YIELD",
+    "DC_POWER",
+    "TOTAL_YIELD",
+    "peer_median_ac"
+  ],
+  "split_strategy": "chronological 80/20 by unique daylight timestamps (IRRADIATION > 0)",
+  "selection_criterion": "lowest RMSE (equivalent to highest R2 on identical test set)",
+  "plants": {
+    "plant1": {
+      "plant_id": 4135001,
+      "label": "Plant 1 (4135001)",
+      "model_file": "models/plant1_best_model.joblib",
+      "best_model": "XGBoost",
+      "best_overall_including_baseline": "XGBoost",
+      "best_model_metrics": {
+        "mae": 29.0711,
+        "rmse": 68.8228,
+        "r2": 0.962,
+        "evaluated_rows": 7722,
+        "total_test_rows": 7722
+      },
+      "train_rows": 30654,
+      "test_rows": 7722,
+      "train_timestamps": 1403,
+      "test_timestamps": 351,
+      "train_date_range": [
+        "2020-05-15 05:45:00",
+        "2020-06-11 10:00:00"
+      ],
+      "test_date_range": [
+        "2020-06-11 10:15:00",
+        "2020-06-17 18:45:00"
+      ],
+      "results": {
+        "Persistence Baseline": {
+          "mae": 159.5325,
+          "rmse": 236.5743,
+          "r2": 0.5509,
+          "evaluated_rows": 7722,
+          "total_test_rows": 7722
+        },
+        "Linear Regression": {
+          "mae": 30.9946,
+          "rmse": 68.9415,
+          "r2": 0.9619,
+          "evaluated_rows": 7722,
+          "total_test_rows": 7722
+        },
+        "Random Forest": {
+          "mae": 30.6609,
+          "rmse": 70.8308,
+          "r2": 0.9597,
+          "evaluated_rows": 7722,
+          "total_test_rows": 7722
+        },
+        "XGBoost": {
+          "mae": 29.0711,
+          "rmse": 68.8228,
+          "r2": 0.962,
+          "evaluated_rows": 7722,
+          "total_test_rows": 7722
+        }
+      }
+    },
+    "plant2": {
+      "plant_id": 4136001,
+      "label": "Plant 2 (4136001)",
+      "model_file": "models/plant2_best_model.joblib",
+      "best_model": "XGBoost",
+      "best_overall_including_baseline": "XGBoost",
+      "best_model_metrics": {
+        "mae": 102.5311,
+        "rmse": 198.8778,
+        "r2": 0.5372,
+        "evaluated_rows": 8206,
+        "total_test_rows": 8206
+      },
+      "train_rows": 30516,
+      "test_rows": 8206,
+      "train_timestamps": 1489,
+      "test_timestamps": 373,
+      "train_date_range": [
+        "2020-05-15 05:45:00",
+        "2020-06-11 07:30:00"
+      ],
+      "test_date_range": [
+        "2020-06-11 07:45:00",
+        "2020-06-17 18:45:00"
+      ],
+      "results": {
+        "Persistence Baseline": {
+          "mae": 195.3888,
+          "rmse": 300.115,
+          "r2": -0.0539,
+          "evaluated_rows": 8206,
+          "total_test_rows": 8206
+        },
+        "Linear Regression": {
+          "mae": 119.6724,
+          "rmse": 209.7543,
+          "r2": 0.4852,
+          "evaluated_rows": 8206,
+          "total_test_rows": 8206
+        },
+        "Random Forest": {
+          "mae": 103.5349,
+          "rmse": 201.1917,
+          "r2": 0.5264,
+          "evaluated_rows": 8206,
+          "total_test_rows": 8206
+        },
+        "XGBoost": {
+          "mae": 102.5311,
+          "rmse": 198.8778,
+          "r2": 0.5372,
+          "evaluated_rows": 8206,
+          "total_test_rows": 8206
+        }
+      }
+    }
+  }
+}

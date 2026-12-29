@@ -1,0 +1,231 @@
+{
+  "disclaimer": "Anomaly flags and probable_cause labels indicate performance deviations for operator investigation, not confirmed physical hardware faults. Estimated INR values depend on model accuracy and the assumed tariff.",
+  "config": {
+    "interval_hours": 0.25,
+    "tariff_inr_per_kwh": 6.0,
+    "min_pred_for_pr": 20.0,
+    "min_peer_for_ratio": 20.0,
+    "rule_min_pred_ac": 50.0,
+    "rule_residual_drop": -150.0,
+    "rule_peer_ratio_low": 0.75,
+    "iforest_features": [
+      "residual",
+      "peer_diff",
+      "MODULE_TEMPERATURE",
+      "IRRADIATION",
+      "hour_sin"
+    ],
+    "iforest_contamination": 0.05,
+    "iforest_random_state": 42
+  },
+  "plants": {
+    "plant1": {
+      "plant_id": 4135001,
+      "label": "Plant 1 (4135001)",
+      "model_used": "XGBoost",
+      "model_test_r2": 0.962,
+      "output_file": "data/processed/plant1_anomalies.csv",
+      "total_daylight_rows": 38376,
+      "severity_counts": {
+        "Normal": 36452,
+        "Moderate": 1433,
+        "Critical": 491
+      },
+      "severity_pct": {
+        "Normal": 94.99,
+        "Moderate": 3.73,
+        "Critical": 1.28
+      },
+      "detector_flags": {
+        "rule_flag_count": 496,
+        "iforest_flag_count": 1919
+      },
+      "financial_impact": {
+        "tariff_inr_per_kwh": 6.0,
+        "interval_hours": 0.25,
+        "all_anomalies_lost_kwh": 50951.8,
+        "all_anomalies_estimated_loss_inr": 305710.81,
+        "critical_only_lost_kwh": 36270.02,
+        "critical_only_estimated_loss_inr": 217620.13
+      },
+      "probable_cause_breakdown": [
+        {
+          "probable_cause": "General Generation Deviation",
+          "count": 1106,
+          "pct_of_anomalies": 57.48,
+          "lost_kwh": 5351.49,
+          "estimated_loss_inr": 32108.96
+        },
+        {
+          "probable_cause": "Thermal Derating / High Module Temp",
+          "count": 549,
+          "pct_of_anomalies": 28.53,
+          "lost_kwh": 19906.06,
+          "estimated_loss_inr": 119436.34
+        },
+        {
+          "probable_cause": "Localized Underperformance (Shading / String Loss)",
+          "count": 145,
+          "pct_of_anomalies": 7.54,
+          "lost_kwh": 9495.53,
+          "estimated_loss_inr": 56973.16
+        },
+        {
+          "probable_cause": "Severe Inverter / String Dropout (vs. Peers)",
+          "count": 63,
+          "pct_of_anomalies": 3.27,
+          "lost_kwh": 13716.03,
+          "estimated_loss_inr": 82296.19
+        },
+        {
+          "probable_cause": "Plant-Wide Drop (Possible Cloud / Weather Sensor Drift)",
+          "count": 61,
+          "pct_of_anomalies": 3.17,
+          "lost_kwh": 2482.69,
+          "estimated_loss_inr": 14896.16
+        }
+      ],
+      "top_5_inverters_by_loss": [
+        {
+          "source_key": "bvBOhCH3iADSZry",
+          "anomaly_rows": 198,
+          "critical_rows": 84,
+          "lost_kwh": 10961.81,
+          "estimated_loss_inr": 65770.87
+        },
+        {
+          "source_key": "1BY6WEcLGh8j5v7",
+          "anomaly_rows": 191,
+          "critical_rows": 89,
+          "lost_kwh": 10521.29,
+          "estimated_loss_inr": 63127.73
+        },
+        {
+          "source_key": "z9Y9gH1T5YWrNuG",
+          "anomaly_rows": 100,
+          "critical_rows": 31,
+          "lost_kwh": 3464.09,
+          "estimated_loss_inr": 20784.53
+        },
+        {
+          "source_key": "WRmjgnKYAwPKWDb",
+          "anomaly_rows": 129,
+          "critical_rows": 39,
+          "lost_kwh": 2754.32,
+          "estimated_loss_inr": 16525.94
+        },
+        {
+          "source_key": "pkci93gMrogZuBj",
+          "anomaly_rows": 106,
+          "critical_rows": 30,
+          "lost_kwh": 2296.81,
+          "estimated_loss_inr": 13780.85
+        }
+      ]
+    },
+    "plant2": {
+      "plant_id": 4136001,
+      "label": "Plant 2 (4136001)",
+      "model_used": "XGBoost",
+      "model_test_r2": 0.5372,
+      "output_file": "data/processed/plant2_anomalies.csv",
+      "total_daylight_rows": 38722,
+      "severity_counts": {
+        "Normal": 33693,
+        "Moderate": 3508,
+        "Critical": 1521
+      },
+      "severity_pct": {
+        "Normal": 87.01,
+        "Moderate": 9.06,
+        "Critical": 3.93
+      },
+      "detector_flags": {
+        "rule_flag_count": 4619,
+        "iforest_flag_count": 1931
+      },
+      "financial_impact": {
+        "tariff_inr_per_kwh": 6.0,
+        "interval_hours": 0.25,
+        "all_anomalies_lost_kwh": 660470.5,
+        "all_anomalies_estimated_loss_inr": 3962823.01,
+        "critical_only_lost_kwh": 250993.0,
+        "critical_only_estimated_loss_inr": 1505957.99
+      },
+      "probable_cause_breakdown": [
+        {
+          "probable_cause": "Severe Inverter / String Dropout (vs. Peers)",
+          "count": 3351,
+          "pct_of_anomalies": 66.63,
+          "lost_kwh": 549396.09,
+          "estimated_loss_inr": 3296376.55
+        },
+        {
+          "probable_cause": "Localized Underperformance (Shading / String Loss)",
+          "count": 757,
+          "pct_of_anomalies": 15.05,
+          "lost_kwh": 57357.53,
+          "estimated_loss_inr": 344145.17
+        },
+        {
+          "probable_cause": "General Generation Deviation",
+          "count": 453,
+          "pct_of_anomalies": 9.01,
+          "lost_kwh": 4323.65,
+          "estimated_loss_inr": 25941.92
+        },
+        {
+          "probable_cause": "Thermal Derating / High Module Temp",
+          "count": 329,
+          "pct_of_anomalies": 6.54,
+          "lost_kwh": 37682.15,
+          "estimated_loss_inr": 226092.91
+        },
+        {
+          "probable_cause": "Plant-Wide Drop (Possible Cloud / Weather Sensor Drift)",
+          "count": 139,
+          "pct_of_anomalies": 2.76,
+          "lost_kwh": 11711.08,
+          "estimated_loss_inr": 70266.47
+        }
+      ],
+      "top_5_inverters_by_loss": [
+        {
+          "source_key": "LYwnQax7tkwH5Cb",
+          "anomaly_rows": 362,
+          "critical_rows": 110,
+          "lost_kwh": 55641.59,
+          "estimated_loss_inr": 333849.53
+        },
+        {
+          "source_key": "Et9kgGMDl729KT4",
+          "anomaly_rows": 386,
+          "critical_rows": 129,
+          "lost_kwh": 54453.02,
+          "estimated_loss_inr": 326718.12
+        },
+        {
+          "source_key": "Quc1TzYxW2pYoWX",
+          "anomaly_rows": 417,
+          "critical_rows": 122,
+          "lost_kwh": 54144.88,
+          "estimated_loss_inr": 324869.28
+        },
+        {
+          "source_key": "rrq4fwE8jgrTyWY",
+          "anomaly_rows": 335,
+          "critical_rows": 93,
+          "lost_kwh": 47973.01,
+          "estimated_loss_inr": 287838.04
+        },
+        {
+          "source_key": "81aHJ1q11NBPMrL",
+          "anomaly_rows": 317,
+          "critical_rows": 130,
+          "lost_kwh": 43971.72,
+          "estimated_loss_inr": 263830.31
+        }
+      ]
+    }
+  }
+}

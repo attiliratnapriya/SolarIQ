@@ -1,0 +1,16 @@
+# Python bytecode cache
+__pycache__/
+
+# Virtual environments
+.venv/
+venv/
+
+# Datasets (keep directory placeholders tracked)
+data/raw/*.csv
+data/processed/*.csv
+
+# Trained model artifacts (keep directory placeholder tracked)
+models/*.joblib
+
+# Always track .gitkeep placeholders
+!.gitkeep

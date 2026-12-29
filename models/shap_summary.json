@@ -1,0 +1,165 @@
+{
+  "method": "shap.TreeExplainer",
+  "features": [
+    "IRRADIATION",
+    "AMBIENT_TEMPERATURE",
+    "MODULE_TEMPERATURE",
+    "temp_diff",
+    "hour_sin",
+    "hour_cos",
+    "irrad_x_temp"
+  ],
+  "sample_size_per_plant": 2000,
+  "random_state": 42,
+  "note": "SHAP explains why the forecasting model predicted `predicted_ac` (expected generation under the weather/time inputs). Combined with Stage 5 residuals and peer benchmarking, it helps operators verify whether an alert reflects weather conditions or a localized deviation.",
+  "plants": {
+    "plant1": {
+      "plant_id": 4135001,
+      "label": "Plant 1 (4135001)",
+      "model_used": "XGBoost",
+      "sample_size": 2000,
+      "base_value": 562.0034,
+      "plot_file": "data/processed/shap_plots/plant1_shap_bar.png",
+      "global_feature_importance": [
+        {
+          "rank": 1,
+          "feature": "IRRADIATION",
+          "mean_abs_shap": 318.4373,
+          "pct_share": 90.46
+        },
+        {
+          "rank": 2,
+          "feature": "irrad_x_temp",
+          "mean_abs_shap": 9.9325,
+          "pct_share": 2.82
+        },
+        {
+          "rank": 3,
+          "feature": "hour_sin",
+          "mean_abs_shap": 7.5186,
+          "pct_share": 2.14
+        },
+        {
+          "rank": 4,
+          "feature": "AMBIENT_TEMPERATURE",
+          "mean_abs_shap": 5.3942,
+          "pct_share": 1.53
+        },
+        {
+          "rank": 5,
+          "feature": "hour_cos",
+          "mean_abs_shap": 4.7994,
+          "pct_share": 1.36
+        },
+        {
+          "rank": 6,
+          "feature": "MODULE_TEMPERATURE",
+          "mean_abs_shap": 3.1088,
+          "pct_share": 0.88
+        },
+        {
+          "rank": 7,
+          "feature": "temp_diff",
+          "mean_abs_shap": 2.843,
+          "pct_share": 0.81
+        }
+      ],
+      "sample_critical_anomaly": {
+        "date_time": "2020-06-14 14:00:00",
+        "source_key": "bvBOhCH3iADSZry",
+        "severity": "Critical",
+        "probable_cause": "Severe Inverter / String Dropout (vs. Peers)",
+        "actual_ac": 0.0,
+        "peer_median_ac": 1394.36,
+        "residual": -1258.7,
+        "estimated_loss_inr": 1888.04,
+        "base_value": 562.0045,
+        "predicted_ac": 1258.696,
+        "shap_values": {
+          "IRRADIATION": 679.1672,
+          "AMBIENT_TEMPERATURE": 15.3313,
+          "MODULE_TEMPERATURE": -0.2102,
+          "temp_diff": -0.4056,
+          "hour_sin": -4.6062,
+          "hour_cos": 1.2358,
+          "irrad_x_temp": 6.179
+        },
+        "explanation": "IRRADIATION (1.22) pushed expected power up by +679.17 kW, while hour_sin (-0.50) pulled it down by -4.61 kW. Starting from the baseline average of 562.00 kW, the model expects 1258.70 kW under these conditions."
+      }
+    },
+    "plant2": {
+      "plant_id": 4136001,
+      "label": "Plant 2 (4136001)",
+      "model_used": "XGBoost",
+      "sample_size": 2000,
+      "base_value": 439.7349,
+      "plot_file": "data/processed/shap_plots/plant2_shap_bar.png",
+      "global_feature_importance": [
+        {
+          "rank": 1,
+          "feature": "IRRADIATION",
+          "mean_abs_shap": 221.8966,
+          "pct_share": 66.62
+        },
+        {
+          "rank": 2,
+          "feature": "AMBIENT_TEMPERATURE",
+          "mean_abs_shap": 30.8503,
+          "pct_share": 9.26
+        },
+        {
+          "rank": 3,
+          "feature": "irrad_x_temp",
+          "mean_abs_shap": 24.7386,
+          "pct_share": 7.43
+        },
+        {
+          "rank": 4,
+          "feature": "temp_diff",
+          "mean_abs_shap": 20.3514,
+          "pct_share": 6.11
+        },
+        {
+          "rank": 5,
+          "feature": "hour_sin",
+          "mean_abs_shap": 14.1893,
+          "pct_share": 4.26
+        },
+        {
+          "rank": 6,
+          "feature": "MODULE_TEMPERATURE",
+          "mean_abs_shap": 13.3229,
+          "pct_share": 4.0
+        },
+        {
+          "rank": 7,
+          "feature": "hour_cos",
+          "mean_abs_shap": 7.7314,
+          "pct_share": 2.32
+        }
+      ],
+      "sample_critical_anomaly": {
+        "date_time": "2020-05-31 13:15:00",
+        "source_key": "WcxssY2VbP4hApt",
+        "severity": "Critical",
+        "probable_cause": "Severe Inverter / String Dropout (vs. Peers)",
+        "actual_ac": 0.0,
+        "peer_median_ac": 1227.05,
+        "residual": -1149.46,
+        "estimated_loss_inr": 1724.19,
+        "base_value": 439.7417,
+        "predicted_ac": 1149.4629,
+        "shap_values": {
+          "IRRADIATION": 393.7499,
+          "AMBIENT_TEMPERATURE": 116.1503,
+          "MODULE_TEMPERATURE": 15.9163,
+          "temp_diff": -3.1175,
+          "hour_sin": 16.612,
+          "hour_cos": 21.8089,
+          "irrad_x_temp": 148.6014
+        },
+        "explanation": "IRRADIATION (0.96) pushed expected power up by +393.75 kW, while temp_diff (28.16) pulled it down by -3.12 kW. Starting from the baseline average of 439.74 kW, the model expects 1149.46 kW under these conditions."
+      }
+    }
+  }
+}
